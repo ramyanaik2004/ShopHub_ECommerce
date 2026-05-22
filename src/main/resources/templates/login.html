@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Login - ShopHub</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+
+</head>
+<script>
+
+async function loginUser() {
+
+    // Get input values
+    const email =
+        document.querySelector(
+            'input[type="email"]'
+        ).value;
+
+    const password =
+        document.querySelector(
+            'input[type="password"]'
+        ).value;
+
+    // Send login request
+    const response =
+        await fetch('/auth/login', {
+
+            method: 'POST',
+
+            headers: {
+
+                'Content-Type':
+                    'application/json'
+            },
+
+            body: JSON.stringify({
+
+                email: email,
+
+                password: password
+            })
+        });
+
+    // Backend result
+    const result =
+        await response.text();
+
+    alert(result);
+
+    // Success
+    if(result === "Login Successful"){
+
+        localStorage.setItem(
+            "isLoggedIn",
+            "true"
+        );
+
+        localStorage.setItem(
+            "loggedInUser",
+            email
+        );
+
+        window.location.href =
+            "/checkout";
+    }
+}
+
+</script>
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<header class="navbar">
+
+    <div class="logo">
+        ShopHub
+    </div>
+
+</header>
+
+<!-- ================= LOGIN FORM ================= -->
+
+<section style="
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        height:80vh;">
+
+    <div style="
+            width:350px;
+            background:white;
+            padding:40px;
+            border-radius:10px;
+            box-shadow:0 0 10px rgba(0,0,0,0.1);">
+
+        <h2 style="text-align:center;">
+
+            Login
+
+        </h2>
+
+        <br><br>
+
+        <!-- Email -->
+        <input type="email"
+               placeholder="Enter Email"
+               style="
+               width:100%;
+               padding:12px;
+               margin-bottom:15px;">
+
+        <!-- Password -->
+        <input type="password"
+               placeholder="Enter Password"
+               style="
+               width:100%;
+               padding:12px;
+               margin-bottom:20px;">
+
+        <!-- Login Button -->
+        <button style="width:100%;"
+        onclick="loginUser()">
+
+    Login
+
+</button>
+
+        <br><br>
+
+        <p style="text-align:center;">
+
+            New User?
+
+            <a href="/signup">
+
+                Create Account
+
+            </a>
+
+        </p>
+
+    </div>
+
+</section>
+
+</body>
+
+</html>

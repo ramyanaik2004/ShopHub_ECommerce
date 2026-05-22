@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Products - ShopHub</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<header class="navbar">
+
+    <div class="logo">
+        ShopHub
+    </div>
+
+    <!-- Search -->
+    <div class="search-box">
+
+        <input type="text"
+               id="searchInput"
+               placeholder="Search products">
+
+    </div>
+
+    <!-- Icons -->
+    <div class="nav-icons">
+
+        <a href="/" class="cart-link">
+
+            Home
+
+        </a>
+
+        <a href="/cart" class="cart-link">
+
+            🛒 Cart
+
+        </a>
+
+    </div>
+
+</header>
+
+<!-- ================= FILTER SECTION ================= -->
+
+<section style="padding:20px; background:white;">
+
+    <h2>Filters</h2>
+
+    <br>
+
+    <!-- Category Filter -->
+    <select id="categoryFilter">
+
+        <option value="">
+            All Categories
+        </option>
+
+        <option value="Mobiles">
+            Mobiles
+        </option>
+
+        <option value="Electronics">
+            Electronics
+        </option>
+
+        <option value="Fashion">
+            Fashion
+        </option>
+
+    </select>
+
+    <!-- Sort -->
+    <select id="sortFilter">
+
+        <option value="">
+            Sort By
+        </option>
+
+        <option value="low">
+            Price Low To High
+        </option>
+
+        <option value="high">
+            Price High To Low
+        </option>
+
+    </select>
+
+</section>
+
+<!-- ================= PRODUCTS ================= -->
+
+<section class="products-section">
+
+    <h2>All Products</h2>
+
+    <div id="product-list"
+         class="product-grid">
+
+    </div>
+
+</section>
+
+<!-- ================= JS ================= -->
+
+<script src="/js/products.js"></script>
+
+</body>
+
+</html>

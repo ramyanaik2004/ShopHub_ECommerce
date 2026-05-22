@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>ShopHub</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/home.css">
+</head>
+
+<body>
+<script>
+
+// Get logged in user
+const loggedInUser =
+    localStorage.getItem(
+        "loggedInUser"
+    );
+
+// User section
+const userSection =
+    document.getElementById(
+        "user-section"
+    );
+
+// If user logged in
+if(loggedInUser){
+
+    userSection.innerHTML = `
+
+        <span style="
+            color:white;
+            font-weight:bold;
+            font-size:18px;">
+
+            👤 ${loggedInUser}
+
+        </span>
+
+    `;
+}
+
+</script>
+<header class="navbar">
+
+    <div class="logo">
+        ShopHub
+    </div>
+
+    <div class="search-box">
+        <input type="text" placeholder="Search products">
+    </div>
+
+    <div class="nav-icons">
+        <<div id="user-section">
+
+    <a href="/login">
+
+        <button class="login-btn">
+
+            Login
+
+        </button>
+
+    </a>
+
+</div>
+        <a href="/wishlist"
+   class="cart-link">
+
+    ❤️ Wishlist
+
+</a>
+        <a href="/cart"
+   class="cart-link">
+
+    🛒
+
+    <span id="cart-count">
+
+        0
+
+    </span>
+
+</a>
+    </div>
+
+</header>
+
+
+<section class="banner">
+
+    <img src="/images/banner1.jpg" alt="Banner">
+
+</section>
+
+<section class="category-section">
+
+    <div class="category-card"
+         onclick="filterCategory('Mobiles')">
+
+        📱 Mobiles
+
+    </div>
+
+    <div class="category-card"
+         onclick="filterCategory('Fashion')">
+
+        👕 Fashion
+
+    </div>
+
+    <div class="category-card"
+         onclick="filterCategory('Electronics')">
+
+        💻 Electronics
+
+    </div>
+
+    <div class="category-card"
+         onclick="filterCategory('Beauty')">
+
+        💄 Beauty
+
+    </div>
+
+    <div class="category-card"
+         onclick="filterCategory('Home')">
+
+        🏠 Home
+
+    </div>
+
+    <div class="category-card"
+         onclick="filterCategory('Appliances')">
+
+        ⚡ Appliances
+
+    </div>
+
+</section>
+
+<section class="products">
+
+    <h2>Trending Products</h2>
+
+    <div id="product-list" class="product-grid">
+
+    </div>
+
+</section>
+
+<script src="/js/products.js"></script>
+
+</body>
+</html>

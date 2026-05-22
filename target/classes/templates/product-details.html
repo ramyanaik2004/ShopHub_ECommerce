@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Product Details - ShopHub</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<header class="navbar">
+
+    <div class="logo">
+        ShopHub
+    </div>
+
+    <div class="search-box">
+
+        <input type="text"
+               placeholder="Search products">
+
+    </div>
+
+    <div class="nav-icons">
+
+        <a href="/" class="cart-link">
+            Home
+        </a>
+
+        <a href="/cart" class="cart-link">
+            🛒 Cart
+        </a>
+
+    </div>
+
+</header>
+
+<!-- ================= PRODUCT DETAILS ================= -->
+
+<section style="padding:40px;">
+
+    <div style="display:flex;
+                gap:40px;
+                background:white;
+                padding:30px;
+                border-radius:10px;">
+
+        <!-- Product Image -->
+        <div style="flex:1;">
+
+            <img src="/images/mobile.png"
+                 style="width:100%;
+                 max-height:400px;
+                 object-fit:contain;">
+
+        </div>
+
+        <!-- Product Info -->
+        <div style="flex:1;">
+
+            <h1>iPhone 15</h1>
+
+            <br>
+
+            <h2 style="color:green;">
+
+                ₹79,999
+
+            </h2>
+
+            <br>
+
+            <p style="color:red;
+                      font-weight:bold;">
+
+                10% OFF
+
+            </p>
+
+            <br>
+
+            <h3>
+
+                ⭐ 4.8 Ratings
+
+            </h3>
+
+            <br>
+
+            <p>
+
+                Latest Apple smartphone with
+                high performance processor,
+                excellent camera quality,
+                premium design and smooth
+                user experience.
+
+            </p>
+
+            <br><br>
+
+            <!-- Buttons -->
+
+            <button onclick="addToCart(1)">
+
+                Add To Cart
+
+            </button>
+
+            <a href="/login">
+
+                <button style="margin-left:15px;
+                               background:orange;">
+
+                    Buy Now
+
+                </button>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= JS ================= -->
+
+<script src="/js/products.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Cart - ShopHub</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<header class="navbar">
+
+    <div class="logo">
+        ShopHub
+    </div>
+
+    <div class="search-box">
+
+        <input type="text"
+               placeholder="Search products">
+
+    </div>
+
+    <div class="nav-icons">
+
+        <a href="/" class="cart-link">
+            Home
+        </a>
+
+    </div>
+
+</header>
+
+<!-- ================= CART SECTION ================= -->
+
+<section class="products-section">
+
+    <h2>Your Cart</h2>
+
+    <div id="cart-items"
+         class="product-grid">
+
+    </div>
+
+</section>
+
+<!-- ================= TOTAL ================= -->
+
+<section style="padding:20px;">
+
+    <h2>
+        Total:
+        ₹ <span id="cart-total">0</span>
+    </h2>
+
+    <br>
+
+    <a href="/login">
+
+        <button>
+
+            Proceed To Checkout
+
+        </button>
+
+    </a>
+
+</section>
+
+<script src="/js/cart.js"></script>
+
+</body>
+
+</html>

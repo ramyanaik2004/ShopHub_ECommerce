@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Signup - ShopHub</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <div class="logo">
+        ShopHub
+    </div>
+
+</header>
+
+<section style="
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        height:80vh;">
+
+    <div style="
+            width:350px;
+            background:white;
+            padding:40px;
+            border-radius:10px;">
+
+        <h2>Create Account</h2>
+
+        <br><br>
+
+        <!-- Email -->
+        <input type="email"
+               id="signupEmail"
+               placeholder="Enter Email"
+               style="
+               width:100%;
+               padding:12px;
+               margin-bottom:15px;">
+
+        <!-- Password -->
+        <input type="password"
+               id="signupPassword"
+               placeholder="Enter Password"
+               style="
+               width:100%;
+               padding:12px;
+               margin-bottom:20px;">
+
+        <!-- Signup Button -->
+        <button onclick="signupUser()"
+                style="width:100%;">
+
+            Create Account
+
+        </button>
+
+    </div>
+
+</section>
+
+<script>
+
+async function signupUser() {
+
+    // Get input values
+    const email =
+        document.getElementById(
+            "signupEmail"
+        ).value;
+
+    const password =
+        document.getElementById(
+            "signupPassword"
+        ).value;
+
+    // Send data to backend
+    const response =
+        await fetch('/auth/signup', {
+
+            method: 'POST',
+
+            headers: {
+
+                'Content-Type':
+                    'application/json'
+            },
+
+            body: JSON.stringify({
+
+                email: email,
+
+                password: password
+            })
+        });
+
+    // Backend response
+    const result =
+        await response.text();
+
+    alert(result);
+
+    // Redirect after signup
+    if(result === "Signup Successful"){
+
+        window.location.href =
+            "/login";
+    }
+}
+
+</script>
+
+</body>
+
+</html>
